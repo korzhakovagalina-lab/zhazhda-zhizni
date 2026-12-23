@@ -15,7 +15,7 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .p label{display:block}.p input,.p textarea{width:100%;display:block;border-radius:0;-webkit-appearance:none;appearance:none;resize:vertical}
 .p input::placeholder{opacity:.6}
 .e{min-height:0}.e:empty{display:none}
-.ud{display:block}.ud span{display:block}
+
 .stick{display:none}
 #done:focus{outline:none}.kn{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:799px){.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:space-between;padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s;visibility:hidden}.stick.on{transform:none;visibility:visible}.btn,.btn2{width:100%}}
@@ -81,7 +81,7 @@ h1{font-size:min(17.4vw,92px);line-height:.94;letter-spacing:-.02em;margin:12px 
 .sm-k{display:flex;justify-content:space-between;font-size:15px;border-top:1px solid rgba(246,243,238,.4);padding-top:6px}.sm-t{margin-top:12px;font:italic 400 23px/1.25 var(--H);min-height:2.5em}
 .dni{padding-top:64px}.den{padding-bottom:76px}.data{display:flex;align-items:flex-end;gap:12px;font:400 25px/1 var(--H);color:var(--kr)}.data img{width:auto;height:104px}
 .den h2{margin-top:22px}.l{font-size:18px;margin-top:16px}.den .cit{margin:22px 0}
-.pr{margin-top:26px;display:grid;gap:18px}.pr dt{font-weight:600}.pr dd{margin-top:2px}.ud{margin-top:10px;font:400 24px/1.32 var(--H)}.ud b{font-weight:400;color:var(--kr);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.pr{margin-top:26px;display:grid;gap:18px}.pr dt{font-weight:600}.pr dd{margin-top:2px}
 .d-f{margin-top:28px}.d-f img{aspect-ratio:4/5;object-fit:cover}.den:last-child .d-f img{aspect-ratio:1;object-position:50% 100%}
 .vy{margin-top:18px}.vy legend{font-size:21px;line-height:1.35;font-style:italic;margin-bottom:14px}.vy label{clear:both;margin-bottom:10px}.vy span{background:var(--sv);border-left:6px solid var(--lin);padding:14px 16px;transition:.2s}.vy label:hover span{border-color:var(--kr)}.vy input:checked+span{border-color:var(--kr);background:#fff;box-shadow:inset 0 0 0 1px var(--kr)}
 .vy-o p{padding:10px 0 4px;font-size:18px}.vy-o q{quotes:none;display:block;font:italic 400 23px/1.3 var(--H);color:var(--kr);margin-top:6px}.vy-p{font-size:14px;color:#6A5855;margin-top:4px}
@@ -122,4 +122,6 @@ form,#done{background:var(--sv);color:var(--ch);margin-top:26px;padding:26px 20p
 
 :root{--ug:0px}.mi-o span{background:var(--kr);color:#fff}.mi-o:hover span{background:#8C1519}
 
-@media(max-width:559px){.h-f{height:47vh;height:min(47svh,100svh - 352px);min-height:205px}}
+@media(max-width:559px){.h-f{height:47vh;height:min(44svh,100svh - 352px);min-height:205px}}
+
+@media(min-width:800px){.den .d-f{position:sticky;top:32px}}

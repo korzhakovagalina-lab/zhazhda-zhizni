@@ -9,7 +9,7 @@ bx.forEach(function(b){b.addEventListener('change',uz)});uz();
 var r=$('sm');function sm(){var v=+r.value;$('sm-box').closest('section').style.setProperty('--p',v/17);r.style.setProperty('--p',v/17);$('sm-n').textContent=v;
  $('sm-t').textContent=!v?'Пока ни разу. День ещё не закончился.':v<6?'Уже хорошо. Вспомните, что вас рассмешило.':v<17?'С вами весело. Приходите и подругу зовите.':'Вот она, жажда жизни.'}
 r.addEventListener('input',sm);sm();
-// выбор второго дня
+// выбор третьего дня
 all('.vy input').forEach(function(x){x.addEventListener('change',function(){$('vy-1').hidden=x.value!=='1';$('vy-2').hidden=x.value!=='2'})});
 // желание: готовое не затирает вписанное своё
 var w=$('w'),svoe=false;w.addEventListener('input',function(){svoe=!!w.value.trim();if(svoe)all('.zh input').forEach(function(z){z.checked=false})});
