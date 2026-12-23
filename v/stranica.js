@@ -26,7 +26,7 @@ if('IntersectionObserver'in window){var iv=new IntersectionObserver(function(e){
 knst.forEach(function(b){b.addEventListener('click',function(){igraet=!igraet;podp();pt.forEach(hod)})});podp();
 // окошко внизу едет вместе со страницей без звука; звук есть только в развёрнутом окне и гаснет вместе с ним
 var uzko=matchMedia('(max-width:799px)'),mini=$('mini'),bol=$('bol'),iz=$('izba'),mv=$('mi-v'),ne={},ubr=false;
-function okno(){var v=!ubr&&!bol.open&&!ne.verh&&!ne.dom&&!ne.forma&&!ne.niz&&!(uzko.matches&&(ne.uz||ne.sm||ne.vy||ne.mv||ne.tri));mini.classList.toggle('on',v);mv.dataset.vid=v?'1':'0';hod(mv)}
+function okno(){var v=!ubr&&!bol.open&&!ne.verh&&!ne.dom&&!ne.forma&&!ne.niz&&!ne.tri&&!(uzko.matches&&(ne.uz||ne.sm||ne.vy||ne.mv));mini.classList.toggle('on',v);mv.dataset.vid=v?'1':'0';hod(mv)}
 if('IntersectionObserver'in window){var im=new IntersectionObserver(function(e){e.forEach(function(x){ne[x.target.dataset.m]=x.isIntersecting});okno()});
  [['.hero','verh'],['.zvuk','dom'],['#zapis','forma'],['.ft','niz']].forEach(function(q){var x=document.querySelector(q[0]);ne[q[1]]=true;x.dataset.m=q[1];im.observe(x)});
  // на телефоне окошко уходит, когда на его место приезжает то, что нажимают, и портрет
