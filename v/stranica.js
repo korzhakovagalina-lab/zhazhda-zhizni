@@ -3,11 +3,11 @@ var $=function(i){return document.getElementById(i)},all=function(s){return [].s
 var DATY='28, 29 и 30 декабря',VREMYA=document.body.dataset.vremya,K=JSON.parse(document.body.dataset.karta);
 // отметки состояний
 var bx=all('.uz input');function uz(){var n=bx.filter(function(b){return b.checked}).length;
- $('itog').innerHTML=!n?'Приходите в\u00a0том состоянии, в\u00a0котором вы\u00a0сейчас.':n<bx.length?'<b>Узнали себя? Значит, этот эфир для\u00a0вас.</b> Приходите в\u00a0том состоянии, в\u00a0котором вы\u00a0сейчас.':'<b>Все семь? Приходите, вам точно к нам.</b>'}
+ $('itog').innerHTML=!n?'Приходите в\u00a0том состоянии, в\u00a0котором вы\u00a0сейчас.':n<bx.length?'<b>Узнали себя? Значит, этот эфир для\u00a0вас.</b> Приходите в\u00a0том состоянии, в\u00a0котором вы\u00a0сейчас.':'<b>Все семь? Начните с первого эфира, 28\u00a0декабря.</b>'}
 bx.forEach(function(b){b.addEventListener('change',uz)});uz();
 // смех
 var r=$('sm');function sm(){var v=+r.value;$('sm-box').closest('section').style.setProperty('--p',v/17);r.style.setProperty('--p',v/17);$('sm-n').textContent=v;
- $('sm-t').textContent=!v?'Пока ни разу. День ещё не закончился.':v<6?'Уже хорошо. Вспомните, что вас рассмешило.':v<17?'С вами весело. Приходите и подругу зовите.':'Вот она, жажда жизни.'}
+ $('sm-t').textContent=!v?'Пока ни разу. День ещё не закончился.':v<6?'Уже хорошо.':v<17?'Хороший день.':'Те самые 17 раз.'}
 r.addEventListener('input',sm);sm();
 // выбор третьего дня
 all('.vy input').forEach(function(x){x.addEventListener('change',function(){$('vy-1').hidden=x.value!=='1';$('vy-2').hidden=x.value!=='2'})});
