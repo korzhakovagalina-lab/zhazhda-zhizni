@@ -3,7 +3,7 @@ var $=function(i){return document.getElementById(i)},all=function(s){return [].s
 var DATY='28, 29 и 30 декабря',VREMYA=document.body.dataset.vremya,K=JSON.parse(document.body.dataset.karta);
 // отметки состояний
 var bx=all('.uz input');function uz(){var n=bx.filter(function(b){return b.checked}).length;
- $('itog').innerHTML=!n?'Приходите в том состоянии, в котором вы сейчас.':n<bx.length?'<b>Узнали себя? Значит, этот эфир для вас.</b> Приходите в том состоянии, в котором вы сейчас.':'<b>Все семь? Приходите, вам точно к нам.</b>'}
+ $('itog').innerHTML=!n?'Приходите в\u00a0том состоянии, в\u00a0котором вы\u00a0сейчас.':n<bx.length?'<b>Узнали себя? Значит, этот эфир для\u00a0вас.</b> Приходите в\u00a0том состоянии, в\u00a0котором вы\u00a0сейчас.':'<b>Все семь? Приходите, вам точно к нам.</b>'}
 bx.forEach(function(b){b.addEventListener('change',uz)});uz();
 // смех
 var r=$('sm');function sm(){var v=+r.value;$('sm-box').closest('section').style.setProperty('--p',v/17);r.style.setProperty('--p',v/17);$('sm-n').textContent=v;
@@ -15,18 +15,28 @@ all('.vy input').forEach(function(x){x.addEventListener('change',function(){$('v
 var w=$('w'),svoe=false;w.addEventListener('input',function(){svoe=!!w.value.trim();if(svoe)all('.zh input').forEach(function(z){z.checked=false})});
 all('.zh input').forEach(function(z){z.addEventListener('change',function(){if(!svoe)w.value=z.value})});
 // липкая кнопка
-var st=$('stick'),vid={};if('IntersectionObserver'in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){vid[x.target.dataset.v]=x.isIntersecting});st.classList.toggle('on',!Object.keys(vid).some(function(q){return vid[q]}))});
+var st=$('stick'),vid={};if('IntersectionObserver'in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){vid[x.target.dataset.v]=x.target.dataset.v==='0'?x.intersectionRatio>.97:x.isIntersecting});st.classList.toggle('on',!Object.keys(vid).some(function(q){return vid[q]}))},{threshold:[0,.9,.98]});
  [document.querySelector('.hero .btn'),$('zapis'),document.querySelector('.ft')].forEach(function(x,i){x.dataset.v=i;io.observe(x)})}
 // живые окна: видео грузится и играет, только пока видно; спокойный режим и экономия трафика не нарушаются
 var pt=all('.pt'),igraet=!tiho&&!(navigator.connection&&navigator.connection.saveData),knst=all('[data-stop]');
 function hod(v){if(igraet&&v.dataset.vid==='1'){if(!v.src){v.muted=true;v.src=v.dataset.src}var q=v.play();if(q)q.catch(function(){})}else v.pause()}
 function podp(){knst.forEach(function(b){b.textContent=igraet?'Остановить видео':'Включить видео'})}
 pt.forEach(function(v){v.addEventListener('playing',function(){v.classList.add('on')})});
-if('IntersectionObserver'in window){var iv=new IntersectionObserver(function(e){e.forEach(function(x){x.target.dataset.vid=x.isIntersecting?'1':'0';hod(x.target)})},{threshold:.25});pt.forEach(function(v){iv.observe(v)});
- new IntersectionObserver(function(e){if(!e[0].isIntersecting)$('izba').pause()}).observe($('igr').parentNode)}
+if('IntersectionObserver'in window){var iv=new IntersectionObserver(function(e){e.forEach(function(x){x.target.dataset.vid=x.isIntersecting?'1':'0';hod(x.target)})},{threshold:.25});pt.forEach(function(v){if(v.id!=='mi-v')iv.observe(v)});}
 knst.forEach(function(b){b.addEventListener('click',function(){igraet=!igraet;podp();pt.forEach(hod)})});podp();
-$('igr').addEventListener('click',function(){var v=$('izba');v.hidden=false;v.controls=true;if(!v.src)v.src=v.dataset.src;$('igr').hidden=true;v.focus();var q=v.play();if(q)q.catch(function(){$('igr').hidden=false})});
-$('izba').addEventListener('ended',function(){$('izba').hidden=true;$('igr').hidden=false});
+// окошко внизу едет вместе со страницей без звука; звук есть только в развёрнутом окне и гаснет вместе с ним
+var uzko=matchMedia('(max-width:799px)'),mini=$('mini'),bol=$('bol'),iz=$('izba'),mv=$('mi-v'),ne={},ubr=false;
+function okno(){var v=!ubr&&!bol.open&&!ne.verh&&!ne.dom&&!ne.forma&&!ne.niz&&!(uzko.matches&&(ne.uz||ne.sm||ne.vy||ne.mv));mini.classList.toggle('on',v);mv.dataset.vid=v?'1':'0';hod(mv)}
+if('IntersectionObserver'in window){var im=new IntersectionObserver(function(e){e.forEach(function(x){ne[x.target.dataset.m]=x.isIntersecting});okno()});
+ [['.hero','verh'],['.zvuk','dom'],['#zapis','forma'],['.ft','niz']].forEach(function(q){var x=document.querySelector(q[0]);ne[q[1]]=true;x.dataset.m=q[1];im.observe(x)});
+ // на телефоне окошко уходит, когда на его место приезжает то, что нажимают, и портрет
+ var in2=new IntersectionObserver(function(e){e.forEach(function(x){ne[x.target.dataset.m]=x.isIntersecting});okno()},{rootMargin:'-62% 0px 0px 0px'});
+ [['.uz','uz'],['.sm','sm'],['.vy','vy'],['.mv','mv']].forEach(function(q){var x=document.querySelector(q[0]);x.dataset.m=q[1];in2.observe(x)})}
+function zakryt(){iz.pause();if(bol.open)bol.close();okno()}
+all('[data-okno]').forEach(function(k){k.addEventListener('click',function(){if(!iz.src)iz.src=iz.dataset.src;try{iz.currentTime=0}catch(e){}bol.showModal();okno();var q=iz.play();if(q)q.catch(function(){})})});
+$('mi-x').addEventListener('click',function(){ubr=true;okno()});$('bo-x').addEventListener('click',zakryt);bol.addEventListener('close',zakryt);iz.addEventListener('ended',zakryt);
+bol.addEventListener('click',function(e){if(e.target===bol)zakryt()});
+document.addEventListener('visibilitychange',function(){if(document.hidden)zakryt()});addEventListener('pagehide',zakryt);
 // форма: данные никуда не уходят
 function er(i,t){var e=$(i);$(i+'-e').textContent=t;if(t)e.setAttribute('aria-invalid','true');else e.removeAttribute('aria-invalid');return t?e:null}
 $('f').addEventListener('submit',function(e){e.preventDefault();
