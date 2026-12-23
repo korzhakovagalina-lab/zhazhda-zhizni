@@ -106,3 +106,16 @@ form,#done{margin-top:26px;background:var(--kr);border-radius:22px;padding:24px 
 }
 
 :root{--ug:16px}.mi-o span{background:var(--med);color:#fff}.mi-o:hover span{background:#93490A}
+
+
+.med{padding-top:0;padding-bottom:52px}.med .data{background:var(--myata);margin-bottom:22px}.med h2 b,.kak h2 b{display:block;font-weight:400;color:var(--med)}.med-t{display:grid;gap:14px;margin-top:22px}.med .l,.kak .l{font-size:20px;line-height:1.45;margin:0}
+.tr{padding:30px 22px 34px;display:flex;flex-direction:column}.tr1{background:var(--myata)}.tr2{background:var(--yan)}.tr3{background:var(--les);color:#fff}
+.tr-n{display:flex;align-items:flex-end;gap:14px;font-size:17px;line-height:1.3}.tr-n b{font:400 112px/.8 var(--H);letter-spacing:-.05em}.tr3 .tr-n b{color:var(--yan)}
+.tr h3{font:400 33px/1.08 var(--H);letter-spacing:-.015em;margin:26px 0 20px}.tr dl{display:grid;gap:16px}.tr dl div{border-top:1px solid rgba(24,54,44,.4);padding-top:13px}.tr3 dl div{border-color:rgba(255,255,255,.36)}.tr dt{font-size:15px;font-weight:600}.tr3 dt{color:var(--myata)}.tr dd{margin-top:4px;font-size:18px;line-height:1.42}.tr dl div:first-child dd{font:400 22px/1.28 var(--H);margin-top:7px}
+.tr a{align-self:flex-start;display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:inherit;font-weight:500;text-underline-offset:5px;text-decoration-thickness:1px}.tr a:hover{text-decoration-thickness:2px}.tr a:active{transform:translateY(1px)}.tr3 a:focus-visible{outline-color:var(--yan)}
+.kak{padding-top:62px;padding-bottom:74px}.kak .l{margin-top:22px}.kak .btn{display:none}
+@media(min-width:800px){
+.med{padding-bottom:90px}.med h2{max-width:14em}.med-t{grid-template-columns:1fr 1fr;gap:60px;margin-top:36px;max-width:1080px}.med .l,.kak .l{font-size:23px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr)}.tr{padding:44px clamp(24px,2.6vw,44px) 40px;display:grid;grid-row:span 4;grid-template-rows:subgrid;gap:0}.tri{grid-template-rows:auto auto 1fr auto}.tr1{padding-left:max(48px,calc((100vw - 1300px)/2))}.tr3{padding-right:max(48px,calc((100vw - 1300px)/2))}.tr-n b{font-size:clamp(110px,11vw,170px)}.tr h3{font-size:clamp(30px,2.9vw,44px);margin:36px 0 26px}.tr dl{align-content:start}
+.kak{padding-top:110px;padding-bottom:130px}.kak h2{max-width:15em}.kak>div{display:flex;gap:60px;align-items:center;margin-top:44px}.kak .l{margin:0;max-width:23em}.kak .btn{display:inline-flex;flex:none}
+}
