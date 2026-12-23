@@ -21,14 +21,14 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:799px){.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:space-between;padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s;visibility:hidden}.stick.on{transform:none;visibility:visible}.btn,.btn2{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 
-/* живые окна */
+
 .pl,.zvuk{position:relative;display:block;overflow:hidden}.pl img,.zvuk img{height:auto}.pl .pt,.zvuk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pl .pt{opacity:0;transition:opacity .5s;pointer-events:none}.pl .pt.on{opacity:1}
 .lenta{list-style:none;margin:0;padding:0 22px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;scrollbar-width:none}.lenta::-webkit-scrollbar{display:none}.lenta li{flex:none;width:72vw;max-width:330px;scroll-snap-align:start}.lenta small,.iz-t small,.pauza small{display:block;font-size:14px;opacity:.78}
 .stp{background:none;border:0;padding:10px 0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.stp:hover{text-decoration-thickness:2px}
 .igr{position:absolute;left:16px;right:16px;bottom:16px;min-height:58px;border:0;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s}.igr i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}.igr:active{transform:translateY(1px)}
 .iz-t .n{margin-top:22px}.iz-t small{margin-top:14px}.pauza .pz-v small{margin-top:8px}
 @media(min-width:800px){.zv-z{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.stp{flex:none}.lenta{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}.lenta li{width:auto;max-width:none}.izba .w{display:grid;align-items:center}}
-/* Вариант А «Рассвет»: цвета сайта konovalovamaria.ru, тонкая антиква, солнце поднимается от дня к дню */
+
 @font-face{font-family:Cormorant;src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 600;font-display:swap}
 @font-face{font-family:Cormorant;src:url(fonts/cormorant-italic.woff2) format("woff2");font-weight:300 600;font-style:italic;font-display:swap}
 @font-face{font-family:Golos;src:url(fonts/golos.woff2) format("woff2");font-weight:400 600;font-display:swap}
@@ -46,7 +46,7 @@ h2 em{font-style:italic}
 .cit.big blockquote{font-style:normal;font-weight:400;font-size:clamp(31px,3.7vw,54px);line-height:1.12;letter-spacing:-.01em}
 .n{font-size:19px;line-height:1.45}
 .sun{display:block;background:var(--sol);border-radius:50%}
-/* первый экран */
+
 .hero{display:grid;grid-template-columns:minmax(0,1fr)}.h-t{padding:26px 22px 0;position:relative;z-index:1}
 .nad{font-size:15px;max-width:19em}
 h1{font-weight:400;font-size:clamp(88px,27vw,130px);line-height:.76;letter-spacing:-.04em;margin:20px 0 0 -4px}h1 span{display:block;white-space:nowrap}h1 span+span{font-style:italic;margin-left:.42em}
@@ -66,7 +66,7 @@ h1{font-weight:400;font-size:clamp(88px,27vw,130px);line-height:.76;letter-spaci
 .sm input::-webkit-slider-runnable-track{height:2px;background:var(--les)}.sm input::-moz-range-track{height:2px;background:var(--les)}
 .sm input::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-18px;border-radius:50%;background:var(--les);border:7px solid var(--sol);box-shadow:0 0 0 2px var(--les)}.sm input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--les);border:7px solid var(--sol)}
 .sm-k{display:flex;justify-content:space-between;font-size:15px}.sm-t{margin-top:14px;font:italic 500 27px/1.15 var(--H);min-height:2.3em}
-/* дни: линия – горизонт, солнце встаёт */
+
 .dni{padding:80px 0 40px}.den{margin-bottom:84px}.den header{position:relative;display:flex;justify-content:space-between;align-items:flex-end;overflow:hidden;height:150px;border-bottom:1px solid var(--les)}
 .data{font-size:28px;line-height:1;padding-bottom:12px}.data b{font-weight:400;font-size:108px;line-height:.74;letter-spacing:-.04em;margin-right:4px}
 .den .sun{position:absolute;right:6px;width:116px;height:116px}.d1 .sun{bottom:-76px}.d2 .sun{bottom:-34px}.d3 .sun{bottom:22px}
@@ -103,9 +103,9 @@ form{margin-top:30px;background:#fff;border-radius:28px;padding:26px 22px 28px;d
 .zapis{padding:120px 0}.zapis .w{display:grid;grid-template-columns:1fr 1.05fr;gap:70px;align-items:start}.zh legend{margin-top:6px}form,#done{padding:38px}.zapis form .btn{justify-self:start}.pd,.test{text-align:left}.ft{padding-bottom:40px}
 }
 @media(min-width:800px) and (max-width:1100px){.op article{grid-template-columns:1fr 1.4fr}.op .cit{grid-column:2}.pr{grid-template-columns:1fr}}
-/* невысокое окно ноутбука: первый экран помещается целиком */
+
 @media(min-width:800px) and (max-height:820px){.h-t{padding-top:30px}h1{font-size:min(12.6vw,23.5vh);margin-top:4vh}.pod{font-size:27px;margin-top:22px}}
-/* высота первого экрана не зависит от высоты фото */
+
 @media(min-width:800px){.h-f picture{position:absolute;inset:21vh 0 0;height:auto}}
 @media(min-width:800px){
 .zhivo{padding-bottom:150px}.zv-z{margin-bottom:50px}.lenta{padding:0 max(40px,calc((100vw - 1280px)/2 + 22px))}.lenta li:nth-child(even){margin-top:70px}.lenta p{font-size:30px;margin-top:20px}

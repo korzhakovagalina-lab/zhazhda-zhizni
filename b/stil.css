@@ -21,14 +21,14 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(max-width:799px){.stick{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9;justify-content:space-between;padding:10px 20px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s;visibility:hidden}.stick.on{transform:none;visibility:visible}.btn,.btn2{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 
-/* живые окна */
+
 .pl,.zvuk{position:relative;display:block;overflow:hidden}.pl img,.zvuk img{height:auto}.pl .pt,.zvuk video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.pl .pt{opacity:0;transition:opacity .5s;pointer-events:none}.pl .pt.on{opacity:1}
 .lenta{list-style:none;margin:0;padding:0 22px;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;scrollbar-width:none}.lenta::-webkit-scrollbar{display:none}.lenta li{flex:none;width:72vw;max-width:330px;scroll-snap-align:start}.lenta small,.iz-t small,.pauza small{display:block;font-size:14px;opacity:.78}
 .stp{background:none;border:0;padding:10px 0;min-height:44px;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.stp:hover{text-decoration-thickness:2px}
 .igr{position:absolute;left:16px;right:16px;bottom:16px;min-height:58px;border:0;display:flex;align-items:center;justify-content:center;gap:12px;transition:background .2s}.igr i{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:currentColor}.igr:active{transform:translateY(1px)}
 .iz-t .n{margin-top:22px}.iz-t small{margin-top:14px}.pauza .pz-v small{margin-top:8px}
 @media(min-width:800px){.zv-z{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}.stp{flex:none}.lenta{overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}.lenta li{width:auto;max-width:none}.izba .w{display:grid;align-items:center}}
-/* Вариант Б «Пояс»: лён, вышивка крестом и тканый пояс с платья Марии Владимировны; пояс идёт вдоль всей страницы и заканчивается кистями */
+
 @font-face{font-family:OldStandard;src:url(fonts/oldstandard.woff2) format("woff2");font-display:swap}
 @font-face{font-family:OldStandard;src:url(fonts/oldstandard-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:Komm;src:url(fonts/commissioner.woff2) format("woff2");font-weight:350 600;font-display:swap}
@@ -45,10 +45,10 @@ h2{font-size:clamp(38px,5vw,74px);line-height:1.04;letter-spacing:-.012em}
 .cit.big blockquote{font-style:normal;font-size:clamp(27px,3.1vw,44px);line-height:1.22}
 .n{font-size:19px;line-height:1.45}
 .kayma{display:block;height:46px;background:url(uzor/kayma-svet.svg) 50% 0/auto 100%}
-/* пояс */
+
 .telo{position:relative}.poyas{position:absolute;z-index:3;left:var(--pl);width:var(--pw);top:0;bottom:62px;background:url(uzor/poyas-v.svg) 0 0/100% auto;box-shadow:2px 0 5px rgba(43,29,27,.22)}
 .poyas::after{content:"";position:absolute;left:0;top:100%;width:100%;aspect-ratio:34/46;background:url(uzor/bahroma.svg) 0 0/100% 100%}
-/* первый экран */
+
 .hero{position:relative}.h-f{height:47vh;min-height:330px;max-height:470px;overflow:hidden;position:relative;background:#cfc6bf}.h-f picture,.h-f img{height:100%}.h-f img{width:118%;max-width:none;object-fit:cover;object-position:0 0}
 .h-f::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:url(uzor/poyas-g.svg) 50% 0/auto 100%}
 .h-t{padding:20px 22px 34px var(--ot);position:relative}.h-t::before{content:"";position:absolute;left:var(--pl);top:-12px;bottom:0;width:var(--pw);background:url(uzor/poyas-v.svg) 0 100%/100% auto;box-shadow:2px 0 5px rgba(43,29,27,.22)}.nad{font-size:15px}
